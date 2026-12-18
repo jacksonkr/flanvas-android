@@ -1,0 +1,14 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Unit tests, library and sample app
+        run: ./gradlew :flanvas:testDebugUnitTest :flanvas:assembleRelease :sample:assembleDebug --console=plain
